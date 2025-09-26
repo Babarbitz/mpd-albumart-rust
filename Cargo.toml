@@ -1,0 +1,19 @@
+[package]
+name = "mpd-albumart-rust"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+mpd = "0.1.0"
+reqwest = { version = "0.12.5", features = ["blocking", "json"] }
+rust-fuzzy-search = "0.1.1"
+serde = "1.0.211"
+serde_derive = "1.0.211"
+url = "2.5.1"
+
+[profile.release]
+strip = true
+lto = true
+panic = "abort"
+opt-level = "z"
+codegen-units = 1
